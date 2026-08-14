@@ -1,0 +1,22 @@
+// Prefer ETH when both Wi‑Fi STA and ETH have IP (poll failover).
+// Bring up esp_wifi + esp_eth first, then call apply_prefer_eth.
+import "../../esp_netif_dual" dual
+
+@[cexport, codename("klin_app_main")]
+fn app_main_klin() {
+  let mut e = dual.apply_prefer_eth()
+  if e != dual.err_ok() {
+    return
+  }
+  while true {
+    e = dual.apply_prefer_eth()
+    let mut i: i32 = 0
+    while i < 20000000 {
+      i = i + 1
+    }
+  }
+}
+
+fn main() {
+  app_main_klin()
+}

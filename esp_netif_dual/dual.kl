@@ -1,0 +1,134 @@
+/// Dual Wi‑Fi + ETH glue — thin Klin surface over `dual_idf.c`.
+/// Does **not** bring up links — use esp_wifi + esp_eth (two netifs) first.
+/// Prefer / failover are **explicit** (poll `apply_prefer_eth`; no hidden
+/// event handlers). Looks up IDF ifkeys WIFI_STA_DEF / ETH_DEF.
+/// Track [104] N1 / issue 113.
+module esp_netif_dual
+
+@[link("dual_idf.c")]
+@[cinclude("dual_idf.h")]
+
+@[cimport, codename("klin_dual_wifi_present")]
+fn klin_dual_wifi_present(): i32
+
+@[cimport, codename("klin_dual_eth_present")]
+fn klin_dual_eth_present(): i32
+
+@[cimport, codename("klin_dual_wifi_up")]
+fn klin_dual_wifi_up(): i32
+
+@[cimport, codename("klin_dual_eth_up")]
+fn klin_dual_eth_up(): i32
+
+@[cimport, codename("klin_dual_wifi_has_ip")]
+fn klin_dual_wifi_has_ip(): i32
+
+@[cimport, codename("klin_dual_eth_has_ip")]
+fn klin_dual_eth_has_ip(): i32
+
+@[cimport, codename("klin_dual_prefer_wifi")]
+fn klin_dual_prefer_wifi(): i32
+
+@[cimport, codename("klin_dual_prefer_eth")]
+fn klin_dual_prefer_eth(): i32
+
+@[cimport, codename("klin_dual_apply_prefer_eth")]
+fn klin_dual_apply_prefer_eth(): i32
+
+@[cimport, codename("klin_dual_default_is_wifi")]
+fn klin_dual_default_is_wifi(): i32
+
+@[cimport, codename("klin_dual_default_is_eth")]
+fn klin_dual_default_is_eth(): i32
+
+@[cimport, codename("klin_dual_wifi_route_prio")]
+fn klin_dual_wifi_route_prio(): i32
+
+@[cimport, codename("klin_dual_eth_route_prio")]
+fn klin_dual_eth_route_prio(): i32
+
+@[cimport, codename("klin_dual_set_wifi_route_prio")]
+fn klin_dual_set_wifi_route_prio(prio: i32): i32
+
+@[cimport, codename("klin_dual_set_eth_route_prio")]
+fn klin_dual_set_eth_route_prio(prio: i32): i32
+
+@[cimport, codename("klin_dual_last_choice")]
+fn klin_dual_last_choice(): i32
+
+pub fn err_ok(): i32 {
+    return 0
+}
+
+/// Netif handle exists (`WIFI_STA_DEF` / `ETH_DEF`).
+pub fn wifi_present(): i32 {
+    return klin_dual_wifi_present()
+}
+
+pub fn eth_present(): i32 {
+    return klin_dual_eth_present()
+}
+
+/// L2 up.
+pub fn wifi_up(): i32 {
+    return klin_dual_wifi_up()
+}
+
+pub fn eth_up(): i32 {
+    return klin_dual_eth_up()
+}
+
+/// Non-zero IPv4 on the netif.
+pub fn wifi_has_ip(): i32 {
+    return klin_dual_wifi_has_ip()
+}
+
+pub fn eth_has_ip(): i32 {
+    return klin_dual_eth_has_ip()
+}
+
+/// Force default route to Wi‑Fi STA / ETH (`esp_err_t` as `i32`).
+pub fn prefer_wifi(): i32 {
+    return klin_dual_prefer_wifi()
+}
+
+pub fn prefer_eth(): i32 {
+    return klin_dual_prefer_eth()
+}
+
+/// Poll prefer-ETH: ETH if has IP, else Wi‑Fi if has IP, else error.
+/// Call from your loop — no hidden GOT_IP handlers.
+pub fn apply_prefer_eth(): i32 {
+    return klin_dual_apply_prefer_eth()
+}
+
+pub fn default_is_wifi(): i32 {
+    return klin_dual_default_is_wifi()
+}
+
+pub fn default_is_eth(): i32 {
+    return klin_dual_default_is_eth()
+}
+
+/// Route metric (−1 if missing).
+pub fn wifi_route_prio(): i32 {
+    return klin_dual_wifi_route_prio()
+}
+
+pub fn eth_route_prio(): i32 {
+    return klin_dual_eth_route_prio()
+}
+
+/// Set route metric (IDF ≥ 5.5); older → `ESP_ERR_NOT_SUPPORTED`.
+pub fn set_wifi_route_prio(prio: i32): i32 {
+    return klin_dual_set_wifi_route_prio(prio)
+}
+
+pub fn set_eth_route_prio(prio: i32): i32 {
+    return klin_dual_set_eth_route_prio(prio)
+}
+
+/// After prefer/apply: `0` none, `1` wifi, `2` eth.
+pub fn last_choice(): i32 {
+    return klin_dual_last_choice()
+}

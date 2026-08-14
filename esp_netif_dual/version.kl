@@ -1,0 +1,5 @@
+module esp_netif_dual
+
+pub fn version(): i32 {
+    return 1
+}

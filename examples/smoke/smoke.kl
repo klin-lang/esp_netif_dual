@@ -1,0 +1,25 @@
+// emit-c smoke (no ESP-IDF).
+import "../../esp_netif_dual" dual
+
+fn main() {
+  let _wp = dual.wifi_present()
+  let _ep = dual.eth_present()
+  let _wu = dual.wifi_up()
+  let _eu = dual.eth_up()
+  let _wi = dual.wifi_has_ip()
+  let _ei = dual.eth_has_ip()
+  let e = dual.apply_prefer_eth()
+  if e != dual.err_ok() {
+    return
+  }
+  let _de = dual.default_is_eth()
+  let _dw = dual.default_is_wifi()
+  let _rpw = dual.wifi_route_prio()
+  let _rpe = dual.eth_route_prio()
+  let _sw = dual.set_wifi_route_prio(20)
+  let _se = dual.set_eth_route_prio(100)
+  let _ch = dual.last_choice()
+  let _pw = dual.prefer_wifi()
+  let _pe = dual.prefer_eth()
+  let _v = dual.version()
+}
